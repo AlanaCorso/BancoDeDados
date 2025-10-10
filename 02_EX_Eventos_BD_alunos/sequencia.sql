@@ -16,8 +16,8 @@ USE eventos_bd
 CREATE TABLE palestrantes (
 id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 nome VARCHAR(100) NOT NULL,
-especialidades VARCHAR(100),
-email VARCHAR(100) NOT NULL
+especialidades VARCHAR(100) NOT NULL,
+email VARCHAR(100) NOT NULL UNIQUE
 );
 
 
@@ -27,7 +27,7 @@ id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 titulo VARCHAR(200) NOT NULL,
 data_evento DATE NOT NULL,
 local VARCHAR(200) NOT NULL,
-capacidade INT NOT NULL,
+capacidade INT NOT NULL DEFAULT 50,
 palestrante_id INT
 );
 
@@ -37,8 +37,8 @@ CREATE TABLE inscricoes (
 id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 nome_participante VARCHAR(100) NOT NULL,
 email VARCHAR(100) NOT NULL,
-data_inscricao TIMESTAMP NOT NULL,
-presente TINYINT, -- OU presente BOLEAN DEFAULT FALSE
+data_inscricao TIMESTAMP NOT NULL CURRENT_TIMESTAMP,  -- CURRENT_TIMESTAMP data e hora automáticos
+presente TINYINT(1), -- OU presente BOLEAN DEFAULT FALSE
 evento_id INT
 );
 
