@@ -24,6 +24,6 @@ CREATE TABLE categorias (
 -- 1. Adicionando a chave estrangeira na tabela livros
 -- 2. informando que a chave primaria relacionada está na tabela categorias
 -- Assim: Um livro TEM uma categoria || Uma categoria PODE TER de 0 a n livros
-ALTER TABLE livros
-ADD CONSTRAINT fk_livros_categorias
-FOREIGN KEY (categoria_id) REFERENCES categorias(id);
+ALTER TABLE livros -- Alterar a tabela livros
+ADD CONSTRAINT fk_livros_categorias -- Adicinar chave estrangeira
+FOREIGN KEY (categoria_id) REFERENCES categorias(id); -- Conexão entre as tabelas

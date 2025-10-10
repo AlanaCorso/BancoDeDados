@@ -80,6 +80,38 @@ VALUES ('Triste Fim de Policarpo Quaresma', '9788535914849',1915 , 7);
 -- Consultas ao banco de dados:
 
 -- Selecionar todos os livros
+SELECT * FROM livros; -- SELECT * FROM - Selecionar todos os campos da tabela
+    -- OU 
+SELECT C.nome, L.titulo
+FROM livros AS L
+JOIN categorias AS C
+ON C.id = L.categoria_id  -- ON complementa o JOIN
+
+-- Comando SELECT exemplos
+SELECT titulo,isbn FROM livros;
+    --OU
+SELECT ano AS lançamento FROM livros;  -- AS - para apelidar um dos itens
+    --OU
+SELECT * FROM categorias;
+
+-- Selecionar livros lançados a partir de 1950
+SELECT * FROM livros
+WHERE ano >= 1950;
+    -- OU
+SELECT C.nome, L.titulo, L.ano
+FROM livros AS L
+JOIN categorias AS C
+ON C.id = L.categoria_id
+WHERE L.ano >= 1950;
+
+-- Em oredem numérica 
+ORDER BY ano -- Ordem crescente
+ORDER BY ano DESC -- Ordem decrescente
+
+-- Selecionar ambas as tabelas
+SELECT C.nome, L.titulo
+FROM livros AS L, categorias AS C
+WHERE C.id = L.categoria_id  -- WHERE - para relacionamento dos dados; liga as duas tabelas
 
 -- Selecionar livros com informações de categoria
 -- UPDATE (U)
@@ -87,9 +119,14 @@ VALUES ('Triste Fim de Policarpo Quaresma', '9788535914849',1915 , 7);
 -- Atualização de registros:
 
 -- Atualizando o ano de um livro
+UPDATE livros
+SET ano = 1952
+WHERE id = 1;
 
 -- DELETE (D)
 
 -- Exclusão de registros:
 
 -- Removendo um livro específico
+DELETE FROM livros
+WHERE id = 1;
